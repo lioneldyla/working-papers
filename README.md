@@ -18,3 +18,7 @@ Le [portefeuille de recherche](https://github.com/lioneldyla/judicial-data-ai-go
 Ces travaux s’inscrivent dans une démarche d’intelligence institutionnelle, systémique et décisionnelle publique : comprendre les organisations, structurer l’information et éclairer le pilotage.
 
 [Profil professionnel LinkedIn](https://www.linkedin.com/in/dylaprod/)
+
+## Aide interactive · Éloi
+
+Téléchargez [guide.html](guide.html) avec le bouton de téléchargement GitHub puis ouvrez-le dans un navigateur. Préparez une citation, examinez une conclusion ou vérifiez les conditions de diffusion. Le guide fonctionne hors ligne, sans envoi de vos questions.

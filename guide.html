@@ -1,0 +1,114 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éloi · Working Papers</title><style>body{margin:8vh auto;max-width:36rem;padding:24px;background:#faf7ef;color:#60432f;font:19px/1.55 system-ui}svg{width:92px}</style>
+<main><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true"><clipPath id="face11"><circle cx="40" cy="40" r="40"/></clipPath><g clip-path="url(#face11)"><rect width="80" height="80" fill="#ffbc87"/><circle cx="24" cy="21" r="14"/><circle cx="55" cy="21" r="14"/><circle cx="40" cy="36" r="26" fill="#2b1b22"/><path d="M5 84Q10 57 40 57T75 84" fill="#60432f"/><path d="M24 62l16 14 16-14" fill="none" stroke="#ffbc87" stroke-width="4"/><ellipse cx="40" cy="40" rx="21" ry="23" fill="#cb8253"/><path d="M16 34Q13 7 42 9Q64 10 64 33L48 23Q35 32 16 34" fill="#291c23"/><path d="M17 25Q40 14 63 24" fill="none" stroke="#ffbc87" stroke-width="5"/><circle cx="31" cy="39" r="2"/><circle cx="49" cy="39" r="2"/><path d="M33 50q7 8 14 0" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><h1>Éloi · Working Papers</h1><p>Préparez une citation, examinez une conclusion ou vérifiez les conditions de diffusion.</p><p>Ouvrez le bouton Éloi pour poser votre question.</p></main>
+<script>// Guide autonome. Aucun stockage, appel réseau ou accès aux données de la page.
+(() => {
+  if (document.querySelector('local-help')) return;
+  const [name, topic, color, welcome, ...answers] = [
+  "Éloi",
+  "Working Papers",
+  "#60432f",
+  "Je vous aide à lire et à citer les travaux sur la gouvernance des données judiciaires et l’IA responsable.",
+  [
+    "Citer un texte",
+    "citation référence",
+    "Relevez auteur, titre exact, numéro, version, date et lien public. Mentionnez « document de travail » si tel est le statut. N’inventez aucun DOI."
+  ],
+  [
+    "Évaluer une conclusion",
+    "méthode limites preuve",
+    "Repérez la question, le corpus, la méthode et les limites. Demandez ensuite pour quelles juridictions et périodes la conclusion est étayée."
+  ],
+  [
+    "Puis-je diffuser ?",
+    "partager brouillon publication",
+    "Utilisez le lien d’une version explicitement publique. Pour un manuscrit privé, demandez l’accord de l’auteur avant toute circulation."
+  ]
+];
+  const host = document.createElement('local-help');
+  const root = host.attachShadow({mode:'open'});
+  const portrait = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true"><clipPath id="face11"><circle cx="40" cy="40" r="40"/></clipPath><g clip-path="url(#face11)"><rect width="80" height="80" fill="#ffbc87"/><circle cx="24" cy="21" r="14"/><circle cx="55" cy="21" r="14"/><circle cx="40" cy="36" r="26" fill="#2b1b22"/><path d="M5 84Q10 57 40 57T75 84" fill="#60432f"/><path d="M24 62l16 14 16-14" fill="none" stroke="#ffbc87" stroke-width="4"/><ellipse cx="40" cy="40" rx="21" ry="23" fill="#cb8253"/><path d="M16 34Q13 7 42 9Q64 10 64 33L48 23Q35 32 16 34" fill="#291c23"/><path d="M17 25Q40 14 63 24" fill="none" stroke="#ffbc87" stroke-width="5"/><circle cx="31" cy="39" r="2"/><circle cx="49" cy="39" r="2"/><path d="M33 50q7 8 14 0" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`;
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(`
+    :host{all:initial;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:9999;
+      font:16px/1.45 system-ui,sans-serif;color:#272421;--brand:${color};color-scheme:light}
+    *{box-sizing:border-box}
+    button,input{font:inherit;border:1px solid #d3ccc4;background:white;color:var(--brand);padding:10px;border-radius:14px;min-height:44px}
+    button{cursor:pointer;font-weight:600}
+    button:hover{background:#fff0d4}
+    button:focus-visible,input:focus-visible{outline:3px solid #ce842c;outline-offset:1px}
+    button.open,header,footer{display:flex;align-items:center;gap:10px}
+    button.open{padding:5px 14px 5px 5px;border-radius:32px;box-shadow:0 3px 18px #0003}
+    svg{width:44px;height:44px;flex:none}
+    section{display:flex;flex-direction:column;width:min(385px,100vw - 24px);max-height:calc(100dvh - 32px);
+      border-radius:20px;overflow:hidden;box-shadow:0 5px 30px #0003;background:#fffbf6}
+    header{background:var(--brand);color:white;padding:12px}
+    header button{margin-left:auto;width:44px;font-size:20px;padding:0}
+    article{padding:15px;overflow:auto;overscroll-behavior:contain}
+    nav button{width:100%;text-align:left;margin:4px 0}
+    p{margin:0 0 10px}
+    output{display:block}
+    output p{background:#f2ebdf;border-radius:12px;margin:12px 0 0;padding:12px}
+    b,small{display:block}
+    footer{padding:12px;background:white}
+    input{min-width:0;flex:1;color:#222}
+    small{font-size:13px;background:white;color:#555;padding:0 12px 12px}
+    [hidden]{display:none!important}
+    @media print{:host{display:none}}
+  `);
+  root.adoptedStyleSheets = [sheet];
+  root.innerHTML = `<button type="button" class="open" aria-expanded="false" aria-controls="panel">${portrait}${name}</button>
+    <section hidden id="panel" aria-label="Aide · ${name}">
+      <header>${portrait}<span><b>${name}</b>${topic}</span><button type="button" aria-label="Fermer">×</button></header>
+      <article><p>${welcome}</p><nav aria-label="Questions fréquentes"></nav><output aria-live="polite"></output></article>
+      <footer><input maxlength="250" aria-label="Votre question" placeholder="Votre question…"><button type="button" aria-label="Envoyer">➤</button></footer>
+      <small>Réponses locales · Évitez toute donnée personnelle.</small>
+    </section>`;
+  const get = selector => root.querySelector(selector);
+  const field = get('input');
+  function toggle(open) {
+    get('section').hidden = !open;
+    get('.open').hidden = open;
+    get('.open').setAttribute('aria-expanded', String(open));
+    if (!open) field.value = '';
+    get(open ? 'header button' : '.open').focus({preventScroll:true});
+  }
+  function show(answer) {
+    const p = document.createElement('p');
+    const title = document.createElement('b');
+    title.textContent = answer ? answer[0] : 'Pouvez-vous préciser ?';
+    p.append(title, answer ? answer[2] : 'Choisissez un thème ci-dessus ou consultez le responsable de cet espace par son canal officiel.');
+    get('output').replaceChildren(p);
+    field.value = '';
+    get('article').scrollTop = get('article').scrollHeight;
+  }
+  for (const answer of answers) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = answer[0];
+    button.onclick = () => show(answer);
+    get('nav').append(button);
+  }
+  function words(value) {
+    return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/)
+      .filter(x => x.length > 2 && !'les des une mon mes comment pour qui que est sur puis faire avec dans'.split(' ').includes(x))
+      .map(x => x.replace(/s$/,''));
+  }
+  function send() {
+    const tokens = new Set(words(field.value));
+    const scores = answers.map(([title,keys]) => [...new Set(words(title+' '+keys))].filter(x=>tokens.has(x)).length);
+    const best = Math.max(...scores);
+    show(best && scores.indexOf(best) === scores.lastIndexOf(best) ? answers[scores.indexOf(best)] : null);
+  }
+  get('footer button').onclick = send;
+  get('.open').onclick = () => toggle(true);
+  get('header button').onclick = () => toggle(false);
+  host.onkeydown = e => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape') toggle(false);
+    if (e.key === 'Enter' && root.activeElement === field) send();
+    e.stopPropagation();
+  };
+  document.body.append(host);
+})();
+</script></html>
